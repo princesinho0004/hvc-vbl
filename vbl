@@ -1,0 +1,78 @@
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+
+local Window = Fluent:CreateWindow({
+    Title = "HAVAC MENU VBL",
+    SubTitle = "By princesinho",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(530, 380),
+    Theme = "Dark",
+    MinimizeKey = Enum.KeyCode.LeftControl
+})
+
+local Tabs = {
+    Main = Window:AddTab({ Title = "Auto Farm", Icon = "home" })
+}
+
+local Options = Fluent.Options
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RequestRankedReward = ReplicatedStorage:WaitForChild("Packages")
+    :WaitForChild("_Index")
+    :WaitForChild("sleitnick_knit@1.7.0")
+    :WaitForChild("knit")
+    :WaitForChild("Services")
+    :WaitForChild("SeasonService")
+    :WaitForChild("RF")
+    :WaitForChild("RequestRankedReward")
+
+----------------------------------------------------
+-- TOGGLE 1: Style (ID 1)
+----------------------------------------------------
+local ToggleRank = Tabs.Main:AddToggle("AutoRank", { Title = "Auto Style", Default = false })
+ToggleRank:OnChanged(function()
+    task.spawn(function()
+        while Options.AutoRank.Value do
+            pcall(function()
+                RequestRankedReward:InvokeServer(1)
+            end)
+            task.wait(0.5)
+        end
+    end)
+end)
+
+----------------------------------------------------
+-- TOGGLE 2: YEN (ID 2)
+----------------------------------------------------
+local ToggleYen = Tabs.Main:AddToggle("AutoYen", { Title = "Auto Yen", Default = false })
+ToggleYen:OnChanged(function()
+    task.spawn(function()
+        while Options.AutoYen.Value do
+            pcall(function()
+                RequestRankedReward:InvokeServer(2)
+            end)
+            task.wait(0.5)
+        end
+    end)
+end)
+
+----------------------------------------------------
+-- TOGGLE 3: ABILITY (ID 4)
+----------------------------------------------------
+local ToggleAbility = Tabs.Main:AddToggle("AutoAbility", { Title = "Auto Ability", Default = false })
+ToggleAbility:OnChanged(function()
+    task.spawn(function()
+        while Options.AutoAbility.Value do
+            pcall(function()
+                RequestRankedReward:InvokeServer(4)
+            end)
+            task.wait(0.5)
+        end
+    end)
+end)
+
+Window:SelectTab(1)
+Fluent:Notify({
+    Title = "Script Carregado!",
+    Content = "Script pronto para uso, aperte LeftCtrol para minimizar",
+    Duration = 5
+})
